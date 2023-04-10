@@ -36,9 +36,10 @@ def default_kernel(
     Returns the indices of the survivors
     """
 
-    MAX_ITERATIONS_KERNEL = 25
+    MAX_ITERATIONS_KERNEL = 20
     N_REDUCED_DIMENSIONS = 2
     CLUSTER_SIZE = 100
+    #N_CLUSTERS=3
 
     # Do not modify the original arrays
     _data = data.copy()
@@ -52,7 +53,7 @@ def default_kernel(
         _data = dimred_func(_data, n_components=N_REDUCED_DIMENSIONS)
 
         # Perform clustering
-        cluster_labels = clustering_algorithm(_data, cluster_size=CLUSTER_SIZE)
+        cluster_labels = clustering_algorithm(_data, CLUSTER_SIZE)  # CAREFUL
 
         # Perform spatial test
         survivors = spatial_test_runner(cluster_labels, _spatial_data)
@@ -68,6 +69,6 @@ def default_kernel(
         _spatial_data = _spatial_data[survivors]
 
 
-    print(f"End of kernel loop. Surviving indices: {surviving_indxs}")
+    print("End of kernel loop")
 
     return surviving_indxs

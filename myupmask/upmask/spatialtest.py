@@ -41,6 +41,8 @@ def ripley_k_func(data: npt.ArrayLike) -> bool:
 
     from astropy.stats import RipleysKEstimator
 
+    print("Ripley's K function started...")
+
     AREA = 1
     XMIN = 0
     XMAX = 1
@@ -48,7 +50,7 @@ def ripley_k_func(data: npt.ArrayLike) -> bool:
     YMAX = 1
     CRITICAL_FACTOR = 1.68
     RADII = np.linspace(0.01, 0.25, 50)
-    MAX_SOURCES = 5000  # Max number of
+    MAX_SOURCES = 5000  # Max number of sources to use the translation mode
 
     n_sources = len(data)
 
