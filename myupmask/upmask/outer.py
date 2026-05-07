@@ -22,6 +22,7 @@ def outer_loop(
     """
 
     MAX_ITERATIONS_OUTER = 20
+    N_PROCESSES = 3
 
     # Add data and spatial data to the kernel parameters
     kernel_params |= {"data": data, "spatial_data": spatial_data}
@@ -40,7 +41,7 @@ def outer_loop(
     #     surviving_indxs = np.concatenate((surviving_indxs, temp_surviving))
 
 
-    with mp.Pool(processes=8) as pool:
+    with mp.Pool(processes=N_PROCESSES) as pool:
         output = pool.starmap(kernel, [params for _ in range(MAX_ITERATIONS_OUTER)])
 
     surviving_indxs = np.concatenate(output)

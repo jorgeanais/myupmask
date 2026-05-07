@@ -38,8 +38,8 @@ def default_kernel(
 
     MAX_ITERATIONS_KERNEL = 20
     N_REDUCED_DIMENSIONS = 2
-    CLUSTER_SIZE = 100
-    #N_CLUSTERS=3
+    # CLUSTER_SIZE = 100
+    N_CLUSTERS=10
 
     # Do not modify the original arrays
     _data = data.copy()
@@ -53,7 +53,7 @@ def default_kernel(
         _data = dimred_func(_data, n_components=N_REDUCED_DIMENSIONS)
 
         # Perform clustering
-        cluster_labels = clustering_algorithm(_data, CLUSTER_SIZE)  # CAREFUL
+        cluster_labels = clustering_algorithm(_data, N_CLUSTERS)  # TODO: implmement parameters in a better way
 
         # Perform spatial test
         survivors = spatial_test_runner(cluster_labels, _spatial_data)

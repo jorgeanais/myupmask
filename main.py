@@ -9,7 +9,7 @@ import multiprocessing as mp
 
 from myupmask.data.loader import load_test_data, load_real_test_data
 from myupmask.upmask.dimred import pca_dimred
-from myupmask.upmask.clustering import kmeans, kmeans_ncl
+from myupmask.upmask.clustering import kmeans, kmeans_ncl, gmm
 from myupmask.upmask.spatialtest import sp_test_runner
 from myupmask.upmask.kernel import default_kernel
 from myupmask.upmask.outer import outer_loop
@@ -20,8 +20,8 @@ def main():
     # spatial_pos, data, label, df = load_test_data()
     spatial_pos, data, df = load_real_test_data()
     kernel_params = {
-        "dimred_func": pca_dimred,
-        "clustering_algorithm": kmeans,
+        "dimred_func": pca_dimred,    
+        "clustering_algorithm": gmm,
         "spatial_test_runner": sp_test_runner
     }
 
